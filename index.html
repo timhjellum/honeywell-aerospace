@@ -1,23 +1,69 @@
 <!doctype html>
-<html>
-
+<html lang="en">
 <head>
     <meta charset="utf-8" />
-    <meta name="viewport" content="width=device-width">
-    <meta name="title" content="Honeywell Aerospace - Portfolio - Case Study - Tim (Timber) Hjellum">
-    <meta name="description" content="Honeywell Aerospace - Portfolio - Case Study - Tim (Timber) Hjellum">
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Tim (Timber) Hjellum -- Honeywell Aerospace - Tablet Ordering Interface UX &amp; UI</title>
+    <meta name="title" content="Tim (Timber) Hjellum -- Honeywell Aerospace - Tablet Ordering Interface UX &amp; UI">
+    <meta name="description" content="Converting Honeywell Aerospace's patchwork of legacy ordering front-ends into one scalable, tablet-ready interface built to be reused in everything after.">
+    <meta name="author" content="Tim (Timber) Hjellum">
     <meta name="robots" content="index, follow">
     <meta name="language" content="English">
     <meta name="revisit-after" content="30 days">
-    <title>Honeywell Aerospace - Portfolio - Case Study - Tim (Timber) Hjellum</title>
+    <link rel="canonical" href="https://honeywell-case-study.netlify.app/">
+    <meta name="theme-color" content="#05080e">
 
-		<meta property="og:image:width" content="1280" />
-<meta property="og:image:height" content="720" />
-<meta property="og:locale" content="en_US" />
+    <!-- Open Graph / social preview -->
+    <meta property="og:type" content="website">
+    <meta property="og:site_name" content="Tim (Timber) Hjellum Portfolio | Case Study">
+    <meta property="og:title" content="Tim (Timber) Hjellum -- Honeywell Aerospace - Tablet Ordering Interface UX &amp; UI">
+    <meta property="og:description" content="Converting Honeywell Aerospace's patchwork of legacy ordering front-ends into one scalable, tablet-ready interface built to be reused in everything after.">
+    <meta property="og:url" content="https://honeywell-case-study.netlify.app/">
+    <meta property="og:image" content="https://honeywell-case-study.netlify.app/images/og-image.jpg">
+    <meta property="og:image:type" content="image/jpeg">
+    <meta property="og:image:width" content="1280">
+    <meta property="og:image:height" content="720">
+    <meta property="og:image:alt" content="Honeywell Aerospace case study by Tim (Timber) Hjellum">
+    <meta property="og:locale" content="en_US">
+    <meta name="twitter:card" content="summary_large_image">
+    <meta name="twitter:title" content="Tim (Timber) Hjellum -- Honeywell Aerospace - Tablet Ordering Interface UX &amp; UI">
+    <meta name="twitter:description" content="Converting Honeywell Aerospace's patchwork of legacy ordering front-ends into one scalable, tablet-ready interface built to be reused in everything after.">
+    <meta name="twitter:image" content="https://honeywell-case-study.netlify.app/images/og-image.jpg">
+    <meta name="twitter:image:alt" content="Honeywell Aerospace case study by Tim (Timber) Hjellum">
+
+    <script type="application/ld+json">
+    {
+      "@context": "https://schema.org",
+      "@type": "CreativeWork",
+      "name": "Tim (Timber) Hjellum -- Honeywell Aerospace - Tablet Ordering Interface UX & UI",
+      "headline": "Honeywell Aerospace",
+      "description": "Converting Honeywell Aerospace's patchwork of legacy ordering front-ends into one scalable, tablet-ready interface built to be reused in everything after.",
+      "url": "https://honeywell-case-study.netlify.app/",
+      "image": "https://honeywell-case-study.netlify.app/images/og-image.jpg",
+      "inLanguage": "en",
+      "author": {
+        "@type": "Person",
+        "name": "Tim (Timber) Hjellum"
+      },
+      "genre": "UX case study"
+    }
+    </script>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Anton&family=Inter:wght@400;500;600;700;800&display=swap">
 <link rel="icon" href="/favicon.ico" sizes="32x32">
 <link rel="icon" href="/images/icon.svg" type="image/svg+xml">
 <link rel="apple-touch-icon" href="/images/apple-touch-icon.png">
 <link rel="manifest" href="/manifest.webmanifest">
+<meta name="google-site-verification" content="b7XVluCDwVgWy7pJdQJlCpT58x4reDOinXZyWeZoyto" />
+<!-- Google tag (gtag.js) -->
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-0PNFFVC9SB"></script>
+<script>
+window.dataLayer = window.dataLayer || [];
+function gtag() { dataLayer.push(arguments); }
+gtag('js', new Date());
+
+gtag('config', 'G-0PNFFVC9SB');
+</script>
+
 <link rel="stylesheet" href="./style.css" />
     <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Rajdhani:wght@500;600;700&family=Inter:wght@400;500;600;700;800&display=swap">
     <style>
@@ -700,6 +746,19 @@
                 max-width: 94vw;
             }
         }
+
+        /* ==================================================================
+           CONTENT WIDTH — content sits in a centred 1280px column on wide
+           screens. Each section's background still runs edge to edge (images
+           can overflow); only the side padding grows. Below 1408px
+           (1280 + 2 x 64px gutters) the original 64px padding applies.
+           ================================================================== */
+        @media (min-width: 1408px) {
+            .page > *:not(.rule):not(.gal-lightbox) {
+                padding-left: calc((100% - 1280px) / 2);
+                padding-right: calc((100% - 1280px) / 2);
+            }
+        }
     </style>
 
 </head>
@@ -917,14 +976,6 @@
             lightbox.addEventListener('click', function (e) {if (e.target === lightbox) close();});
         })();
     </script>
-<script async src="https://www.googletagmanager.com/gtag/js?id=G-0PNFFVC9SB"></script>
-<script>
-    window.dataLayer = window.dataLayer || [];
-    function gtag() { dataLayer.push(arguments); }
-    gtag('js', new Date());
-
-    gtag('config', 'G-0PNFFVC9SB');
-</script>
 </body>
 
 </html>
