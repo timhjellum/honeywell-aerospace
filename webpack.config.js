@@ -1,8 +1,43 @@
 const path = require('path')
+const fs = require('fs')
 const HtmlWebpackPlugin = require('html-webpack-plugin')
 const MiniCssExtractPlugin = require('mini-css-extract-plugin')
 const isProduction = process.env.NODE_ENV == 'production';
 const stylesHandler = isProduction ? MiniCssExtractPlugin.loader : 'style-loader';
+
+// Static files the HTML references directly (not imported through JS),
+// so webpack never sees them. Copied as-is into dist/ after every build.
+const staticCopies = [
+	['artifacts', 'artifacts'],
+	['src/images', 'images'],
+	['favicon.ico', 'favicon.ico'],
+	['manifest.webmanifest', 'manifest.webmanifest'],
+	['robots.txt', 'robots.txt'],
+	['sitemap.xml', 'sitemap.xml'],
+	['skills.json', 'skills.json'],
+];
+
+// Overwrites in place (no delete-then-copy), file by file
+function copyRecursive(src, dest) {
+	if (fs.statSync(src).isDirectory()) {
+		fs.mkdirSync(dest, { recursive: true });
+		fs.readdirSync(src).forEach((name) => copyRecursive(path.join(src, name), path.join(dest, name)));
+	} else {
+		fs.copyFileSync(src, dest);
+	}
+}
+
+class CopyStaticPlugin {
+	apply(compiler) {
+		compiler.hooks.afterEmit.tap('CopyStaticPlugin', () => {
+			const out = compiler.options.output.path;
+			staticCopies.forEach(([from, to]) => {
+				const src = path.resolve(__dirname, from);
+				if (fs.existsSync(src)) copyRecursive(src, path.join(out, to));
+			});
+		});
+	}
+}
 
 const config = {
 	entry: './src/scripts.js',
@@ -14,11 +49,18 @@ const config = {
 		open: true,
 		host: 'localhost',
 		hot: true,
+		// Serve the same static files during `npm run serve`
+		static: [
+			{ directory: path.resolve(__dirname, 'artifacts'), publicPath: '/artifacts' },
+			{ directory: path.resolve(__dirname, 'src/images'), publicPath: '/images' },
+			{ directory: __dirname, publicPath: '/', watch: false, serveIndex: false },
+		],
 	},
 	plugins: [
 		new HtmlWebpackPlugin({
 			template: 'index.html',
 		}),
+		new CopyStaticPlugin(),
 	],
 	module: {
 		rules: [
