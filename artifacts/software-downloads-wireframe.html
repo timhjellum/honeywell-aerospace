@@ -1,0 +1,363 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Page Wireframe · Honeywell MyAerospace Software Downloads</title>
+<meta name="robots" content="noindex">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Rajdhani:wght@500;600;700&family=Inter:wght@400;500;600;700&display=swap">
+<style>
+  :root{
+    --ink:#1d1f22; --mute:#6b7076; --line:#c9ccd1; --fill:#eceef1; --fill2:#f6f7f9;
+    --paper:#fff; --accent:#d4232b; --blue:#2c5d8f; --note:#fff6c9;
+    --mono:"SFMono-Regular",Consolas,"Liberation Mono",monospace;
+    --sans:"Helvetica Neue",Arial,sans-serif;
+  }
+  *{box-sizing:border-box}
+  body{margin:0;font:14px/1.45 var(--sans);color:var(--ink);background:#e4e6ea}
+  header.doc{background:var(--ink);color:#fff;padding:22px 32px}
+  header.doc h1{margin:0;font-size:20px;letter-spacing:.02em}
+  header.doc p{margin:4px 0 0;color:#aab0b8;font-size:13px}
+  nav.tabs{display:flex;gap:4px;padding:0 32px;background:var(--ink)}
+  nav.tabs button{font:600 13px var(--sans);background:#33373d;color:#c7ccd3;border:0;padding:10px 18px;cursor:pointer;border-radius:6px 6px 0 0}
+  nav.tabs button[aria-selected="true"]{background:#e4e6ea;color:var(--ink)}
+  main{padding:28px 32px 60px;max-width:1280px;margin:0 auto}
+  section.view{display:none}
+  section.view.on{display:block}
+  .card{background:var(--paper);border-radius:10px;padding:24px;box-shadow:0 1px 3px rgba(0,0,0,.08)}
+  h2.sec{margin:0 0 4px;font-size:17px}
+  p.lede{margin:0 0 20px;color:var(--mute);max-width:820px}
+
+  /* ---------- SITEMAP ---------- */
+  .legend{display:flex;flex-wrap:wrap;gap:14px;margin:0 0 18px;font-size:12px;color:var(--mute)}
+  .legend span{display:inline-flex;align-items:center;gap:6px}
+  .chip{display:inline-block;font:600 10px var(--mono);padding:1px 5px;border-radius:3px;border:1px solid}
+  .chip.pdf{color:#9b1c1c;border-color:#e2a3a3;background:#fdf0f0}
+  .chip.zip{color:#1d4f80;border-color:#a7c0da;background:#eef4fa}
+  .chip.ext{color:#5b4a00;border-color:#d9c66d;background:#fdf8de}
+  .chip.ins{color:#2f5d33;border-color:#a9cfac;background:#eef7ef}
+
+  .root{display:inline-block;background:var(--ink);color:#fff;padding:10px 16px;border-radius:6px;font-weight:700}
+  .root small{display:block;font-weight:400;color:#aab0b8;font-size:11px}
+  .tree{list-style:none;margin:0;padding:0 0 0 26px;position:relative}
+  .tree .tree{padding-left:26px}
+  .tree li{position:relative;padding:5px 0 5px 18px}
+  .tree li::before{content:"";position:absolute;left:0;top:0;bottom:0;border-left:1px solid var(--line)}
+  .tree li:last-child::before{bottom:auto;height:19px}
+  .tree li::after{content:"";position:absolute;left:0;top:19px;width:14px;border-top:1px solid var(--line)}
+  .node{display:inline-block;border:1px solid var(--line);background:var(--fill2);padding:4px 10px;border-radius:5px}
+  .l1>.node{background:var(--accent);border-color:var(--accent);color:#fff;font-weight:700;letter-spacing:.04em;font-size:12px}
+  .l2>.node{background:#fff;border:2px solid var(--ink);font-weight:700}
+  .l3>.node{background:var(--fill);font-weight:600}
+  .leaf{display:flex;flex-wrap:wrap;gap:6px;align-items:center;padding:3px 0 3px 18px}
+  .leaf .t{color:var(--ink)}
+  .leaf .meta{font:11px var(--mono);color:var(--mute)}
+  details>summary{cursor:pointer;list-style:none}
+  details>summary::-webkit-details-marker{display:none}
+  details>summary .node::after{content:" ▾";color:inherit;opacity:.6}
+  details:not([open])>summary .node::after{content:" ▸"}
+  .cols{display:grid;grid-template-columns:1fr 1fr;gap:24px;margin-top:18px}
+  @media (max-width:900px){.cols{grid-template-columns:1fr}}
+
+  .stats{display:grid;grid-template-columns:repeat(4,1fr);gap:12px;margin:20px 0 0}
+  .stat{background:var(--fill2);border:1px solid var(--line);border-radius:8px;padding:12px}
+  .stat b{display:block;font-size:22px}
+  .stat span{font-size:12px;color:var(--mute)}
+
+  /* ---------- WIREFRAME ---------- */
+  .wf-wrap{display:grid;grid-template-columns:minmax(0,1fr) 300px;gap:24px;align-items:start}
+  @media (max-width:1000px){.wf-wrap{grid-template-columns:1fr}}
+  .browser{background:#fff;border:1px solid var(--line);border-radius:8px;overflow:hidden}
+  .browser .bar{background:var(--fill);padding:8px 12px;display:flex;gap:6px;align-items:center;border-bottom:1px solid var(--line)}
+  .browser .bar i{width:10px;height:10px;border-radius:50%;background:#c4c7cc}
+  .browser .bar .url{margin-left:10px;flex:1;background:#fff;border:1px solid var(--line);border-radius:4px;font:11px var(--mono);color:var(--mute);padding:3px 8px}
+  .page{padding:0;position:relative;font-family:Arial,sans-serif}
+  .box{border:1.5px dashed #9aa0a7;background:repeating-linear-gradient(45deg,#f3f4f6 0 8px,#eceef1 8px 16px);color:var(--mute);display:flex;align-items:center;justify-content:center;font-size:12px;text-align:center;position:relative}
+  .solid{border:1.5px solid #9aa0a7;background:#fff}
+  .pin{position:absolute;top:-10px;left:-10px;width:22px;height:22px;border-radius:50%;background:var(--accent);color:#fff;font:700 11px var(--sans);display:flex;align-items:center;justify-content:center;box-shadow:0 0 0 2px #fff;z-index:5}
+  .portal-top{height:44px;margin:0;border-left:0;border-right:0;border-top:0}
+  .portal-nav{height:34px;border-left:0;border-right:0;border-top:0;justify-content:flex-start;gap:20px;padding-left:16px}
+  .portal-nav span{width:70px;height:8px;background:#c4c7cc;border-radius:2px}
+  .body{display:grid;grid-template-columns:170px 1fr;gap:18px;padding:18px}
+  .leftnav{min-height:420px}
+  .content{position:relative}
+  .crumb{height:14px;width:240px;background:#dfe1e5;border-radius:2px;margin-bottom:14px}
+  .h-title{font:700 22px Arial;color:#000;margin:0 0 6px;position:relative;display:inline-block}
+  .desc{position:relative;margin-bottom:18px}
+  .desc div{height:8px;background:#dfe1e5;border-radius:2px;margin:6px 0}
+  .desc div:nth-child(2){width:92%}.desc div:nth-child(3){width:64%}
+  .hero{height:120px;margin-bottom:18px}
+
+  /* menu */
+  .menu{position:relative;width:240px;border:1.5px solid #9aa0a7;background:#fff}
+  .menu .grp{background:#3a3d42;color:#fff;font:700 11px Arial;letter-spacing:.06em;padding:7px 10px}
+  .menu .item{display:flex;justify-content:space-between;align-items:center;padding:7px 10px;border-top:1px solid #e3e5e8;font:12px Arial;cursor:pointer;position:relative}
+  .menu .item:hover,.menu .item.hot{background:#f1f3f6}
+  .menu .item::after{content:"";width:0;height:0;border-left:6px solid var(--accent);border-top:4px solid transparent;border-bottom:4px solid transparent}
+  .fly{position:absolute;left:238px;top:-1px;width:300px;border:1.5px solid #9aa0a7;background:#fff;display:none;z-index:3;box-shadow:4px 4px 0 rgba(0,0,0,.06)}
+  .item.hot>.fly{display:block}
+  .fly .sh{font:700 11px Arial;padding:7px 10px;background:var(--fill);border-bottom:1px solid #e3e5e8}
+  .fly .ln{font:12px Arial;color:var(--blue);padding:5px 10px 5px 22px;position:relative;cursor:pointer}
+  .fly .ln::before{content:"";position:absolute;left:10px;top:11px;width:5px;height:5px;background:var(--accent);border-radius:50%}
+  .fly .ln:hover{text-decoration:underline}
+  .fly .ln.ext::after{content:" ↗";color:var(--mute)}
+
+  /* instruction panel */
+  .inst{position:absolute;right:0;top:150px;width:300px;border:1.5px solid var(--ink);background:#fff;z-index:4;box-shadow:6px 6px 0 rgba(0,0,0,.08);font-family:Arial}
+  .inst .hd{display:flex;justify-content:space-between;align-items:center;background:var(--ink);color:#fff;padding:7px 10px;font:700 11px Arial;letter-spacing:.04em}
+  .inst .hd b{cursor:pointer;font-size:13px}
+  .inst .bd{padding:10px 12px;font-size:12px}
+  .inst .kv{font:11px var(--mono);color:var(--mute);margin:0 0 8px}
+  .inst ol{margin:0;padding-left:18px}
+  .inst li{margin:3px 0}
+  .inst .nt{background:var(--note);border:1px solid #e8d77c;padding:6px 8px;margin-top:8px;font-size:11px}
+  .inst .dl{margin-top:10px;display:inline-block;background:var(--accent);color:#fff;font:700 11px Arial;padding:6px 10px;border-radius:3px}
+  .footer{height:40px;margin:0 18px 18px}
+
+  .notes{position:sticky;top:20px}
+  .notes ol{margin:0;padding:0;list-style:none;counter-reset:n}
+  .notes li{counter-increment:n;padding:10px 0 10px 34px;border-bottom:1px solid #eceef1;position:relative;font-size:13px}
+  .notes li::before{content:counter(n);position:absolute;left:0;top:10px;width:22px;height:22px;border-radius:50%;background:var(--accent);color:#fff;font:700 11px var(--sans);display:flex;align-items:center;justify-content:center}
+  .notes b{display:block}
+  .notes span{color:var(--mute)}
+  .hint{font-size:12px;color:var(--mute);margin:10px 0 0}
+
+  .body{grid-template-columns:150px minmax(0,1fr) 170px}
+  .leftnav{display:block;padding:0;background:#fff;border-style:solid;min-height:0}
+  .leftnav .lh{background:#3a3d42;color:#fff;font:700 11px Arial;padding:7px 9px;letter-spacing:.05em}
+  .leftnav a{display:block;font:11.5px Arial;color:var(--blue);padding:6px 9px;border-top:1px solid #e3e5e8;text-decoration:none}
+  .leftnav a.cur{background:#fdecec;color:var(--accent);font-weight:700;border-left:3px solid var(--accent)}
+  .leftnav a.ext::after{content:" ↗";color:var(--mute)}
+  .rail{display:flex;flex-direction:column;gap:14px}
+  .rail .rb{border:1.5px solid #9aa0a7;background:#fff;position:relative}
+  .rail .rh{background:#3a3d42;color:#fff;font:700 11px Arial;padding:7px 9px}
+  .rail .rl{font:11px Arial;color:var(--blue);padding:4px 9px 4px 20px;position:relative}
+  .rail .rl::before{content:"";position:absolute;left:9px;top:9px;border-left:5px solid var(--accent);border-top:3px solid transparent;border-bottom:3px solid transparent}
+  .rail .rt{font:11px Arial;color:var(--ink);padding:4px 9px}
+  .rail .rt b{display:block;font-size:10px;color:var(--mute);font-weight:400}
+  .inst{position:relative;right:auto;top:auto;width:100%;margin-top:16px}
+  .fly{left:238px}
+  .ctx{display:grid;grid-template-columns:repeat(3,1fr);gap:16px;margin:0 0 22px}
+  @media (max-width:900px){.ctx{grid-template-columns:1fr}}
+  .ctx .col{border:1px solid var(--line);border-radius:8px;padding:12px;background:var(--fill2)}
+  .ctx h3{margin:0 0 8px;font-size:12px;letter-spacing:.05em;color:var(--mute)}
+  .ctx ul{margin:0;padding-left:16px;font-size:13px}
+  .ctx li{margin:2px 0}
+  .ctx li.cur{font-weight:700;color:var(--accent)}
+  table.cmp{width:100%;border-collapse:collapse;font-size:13px}
+  table.cmp th,table.cmp td{border-bottom:1px solid #e3e5e8;padding:9px 10px;text-align:left;vertical-align:top}
+  table.cmp th{background:var(--fill2);font-size:12px}
+  table.cmp td.y{color:#2f5d33;font-weight:600}
+  table.cmp td.n{color:#9b1c1c}
+  .tl{display:flex;gap:0;margin:8px 0 22px;align-items:stretch}
+  .tl .ev{flex:1;border-top:3px solid var(--line);padding:10px 12px 0 0;position:relative;font-size:12px}
+  .tl .ev::before{content:"";position:absolute;top:-8px;left:0;width:13px;height:13px;border-radius:50%;background:#fff;border:3px solid var(--accent)}
+  .tl .ev b{display:block;font-size:12px}
+  .tl .ev span{color:var(--mute)}
+  /* flow */
+  .flow{display:flex;flex-wrap:wrap;align-items:center;gap:8px;margin-top:24px}
+  .flow .st{background:var(--fill2);border:1px solid var(--line);border-radius:6px;padding:8px 12px;font-size:12px}
+  .flow .st b{display:block;font-size:11px;color:var(--accent);letter-spacing:.05em}
+  .flow .ar{color:var(--mute)}
+
+  .h-title .pin{left:auto;right:-30px;top:4px}
+  .desc>.pin{left:auto;right:-12px;top:-14px}
+  .menu>.pin,.rail .rb>.pin{left:auto;right:-11px}
+  .pid{word-break:break-all}
+
+  body{background:#e4e6ea;font-family:"Inter",var(--sans)}
+  .hd{background:#05080e;color:#e9f1fb;padding:28px 32px 24px;border-bottom:3px solid #ee3124}
+  .hd-in{max-width:1280px;margin:0 auto;display:flex;justify-content:space-between;gap:24px;align-items:flex-end;flex-wrap:wrap}
+  .hd .k{font:700 11px "Inter",sans-serif;letter-spacing:.16em;text-transform:uppercase;color:#59b8ee}
+  .hd h1{font-family:"Rajdhani",sans-serif;font-weight:700;text-transform:uppercase;font-size:clamp(26px,4vw,38px);line-height:1;margin:8px 0 8px;letter-spacing:.01em}
+  .hd p{margin:0;color:#8fa3bd;max-width:760px;font-size:14px}
+  .hd .num{font:12px var(--mono);color:#8fa3bd;white-space:nowrap}
+  .hd .num b{color:#e9f1fb;font-weight:600}
+  .an{max-width:1280px;margin:0 auto;padding:0 32px 40px;display:flex;flex-wrap:wrap;gap:8px;font-size:12px}
+  .an a{color:#2c5d8f;text-decoration:none;border:1px solid #c9ccd1;background:#fff;border-radius:999px;padding:5px 12px}
+  .an a.cur{background:#05080e;color:#fff;border-color:#05080e}
+  .an a:hover{border-color:#2c5d8f}
+  body.embed .an{display:none}
+
+</style>
+</head>
+<body>
+<header class="hd"><div class="hd-in">
+  <div><div class="k">Honeywell Aerospace · MyAerospace Software Downloads · 2014</div>
+  <h1>Page Wireframe</h1><p>The three-column MyAerospace portal page from the 11 Jun 2014 save, with the redesigned download template in the center column. Hover a product to open its flyout, then click a download to see its instruction panel.</p></div>
+  <div class="num">ARTIFACT <b>02</b> / 05</div>
+</div></header>
+<main>
+
+  <div class="wf-wrap">
+    <div class="card" style="padding:16px">
+      <h2 class="sec">Page wireframe (desktop)</h2>
+      <p class="lede" style="margin-bottom:14px">Three-column portal page built from the 11 Jun 2014 save, with the template in the center column. Hover a product in the menu to open its flyout, then click a download to open its instruction panel.</p>
+      <div class="browser">
+        <div class="bar"><i></i><i></i><i></i><div class="url">myaerospace.honeywell.com/…/Support/SoftwareDownloads</div></div>
+        <div class="page">
+          <div class="box portal-top"><span class="pin" style="top:6px;left:6px">1</span>Portal header · Honeywell logo · HonID sign-in · global nav (script-rendered, not captured)</div>
+          <div class="box solid portal-nav"><span></span><span></span><span></span><span></span><span></span><span></span></div>
+          <div class="body">
+            <div class="box leftnav"><span class="pin">2</span>
+              <div class="lh">ENGINES</div>
+              <a>Service Centers/Dealers</a><a>"What's New" and Messages</a><a>Communications &amp; Documentation</a>
+              <a class="cur">Software Downloads</a><a class="ext">Avionics Communication</a><a>Aftermarket Incentive Reports</a><a class="ext">2013 Operator Conference</a>
+            </div>
+            <div class="content" id="content">
+              <div class="crumb"></div>
+              <div class="h-title"><span class="pin">3</span>Software Downloads</div>
+              <div class="desc"><span class="pin" style="top:-4px">4</span><div></div><div></div><div></div></div>
+              <div class="box hero"><span class="pin">5</span>Banner image · software_downloads_755x353.jpg</div>
+
+              <div class="menu" id="menu"><span class="pin">6</span>
+                <div class="grp">ENGINE SOFTWARE DOWNLOADS</div>
+                <div class="item">CFE738 Software
+                  <div class="fly">
+                    <div class="sh">FADEC Maint. Tools 2.4 — Software Suite</div>
+                    <div class="ln" data-i="intro">View Introduction File</div>
+                    <div class="ln" data-i="intro">View User's Manual</div>
+                    <div class="ln" data-i="cfe">Download Software Files</div>
+                    <div class="sh">Fault Isolation Assistant</div>
+                    <div class="ln" data-i="intro">View Troubleshooting Demo</div>
+                    <div class="ln" data-i="intro">View Report Library (2003)</div>
+                    <div class="ln" data-i="intro">Database Table Updates</div>
+                  </div>
+                </div>
+                <div class="item">HTF7000 Software
+                  <div class="fly">
+                    <div class="sh">EEI 1.05.08 (Initial Release)</div>
+                    <div class="ln" data-i="eei">Download Software Files</div>
+                    <div class="sh">HTF7000 / TFE731 EEI 2.09.00</div>
+                    <div class="ln" data-i="eei">View Installation Instructions</div>
+                    <div class="ln" data-i="eei">Download Software Files</div>
+                    <div class="ln" data-i="upd">15-Apr-2014 Update File</div>
+                    <div class="sh">EEI 3.00.00</div>
+                    <div class="ln" data-i="none">Instructions · Software · What's New · FAQ</div>
+                  </div>
+                </div>
+                <div class="item">HTF7250G Warranty
+                  <div class="fly"><div class="ln ext" data-i="none">HTF7250G Warranty (opens honeywell.com)</div></div>
+                </div>
+                <div class="item">TFE731 Software
+                  <div class="fly">
+                    <div class="sh">Tools — all TFE731 installations</div>
+                    <div class="ln" data-i="eei">ECTM 5.2 Instructions / Software</div>
+                    <div class="ln" data-i="eei">EEI 2.09.00 Instructions / Software</div>
+                    <div class="ln" data-i="upd">15-Apr-2014 Update File</div>
+                    <div class="ln" data-i="none">EEI 3.00.00 package</div>
+                    <div class="ln" data-i="eei">DEEC Software Loader</div>
+                  </div>
+                </div>
+                <div class="item">Aircraft Specific Software
+                  <div class="fly">
+                    <div class="ln" data-i="deec">Lear 31, 35, 36 DEEC SW</div>
+                    <div class="ln" data-i="deec">Lear 45-1007 DEEC SW</div>
+                    <div class="ln" data-i="deec">Lear 45-1008 DEEC SW</div>
+                    <div class="ln" data-i="deec">Falcon 10 / 50 DEEC SW</div>
+                    <div class="ln" data-i="deec">Falcon 50EX DEEC SW</div>
+                    <div class="ln" data-i="deec">Falcon 900EX / DX DEEC SW</div>
+                    <div class="ln" data-i="deec">Gulfstream G100 DEEC SW</div>
+                  </div>
+                </div>
+                <div class="grp">APU SOFTWARE DOWNLOADS</div>
+                <div class="item">RE100[CS] G150<div class="fly"><div class="ln" data-i="apu">Field Service Monitor files</div></div></div>
+                <div class="item">RE100[LJ] Learjet 45<div class="fly"><div class="ln" data-i="apu">APU Troubleshooting SW v5.0</div></div></div>
+                <div class="item">RE100[XL] Cessna Excel<div class="fly">
+                  <div class="ln" data-i="apu">Troubleshooting SW — CES07</div>
+                  <div class="ln" data-i="apu">Troubleshooting SW — CES08</div>
+                  <div class="ln" data-i="apu">Field Service Monitor files</div></div></div>
+                <div class="item">36-150[G] Gulfstream<div class="fly"><div class="ln" data-i="apu">Troubleshooting SW files</div></div></div>
+                <div class="item">36-150[CL] Challenger<div class="fly"><div class="ln" data-i="apu">Troubleshooting SW files</div></div></div>
+              </div>
+
+              <div class="inst" id="inst"><span class="pin">7</span>
+                <div class="hd"><span id="instT">INSTRUCTIONS — Lear 45-1007 DEEC SW</span><b id="instX" title="Close">×</b></div>
+                <div class="bd" id="instB"></div>
+              </div>
+            </div>
+            <div class="rail">
+              <div class="rb"><span class="pin">8</span><div class="rh">Contact ATS</div>
+                <div class="rt"><b>US/Canada</b>1-(855) 808-6500</div><div class="rt"><b>International</b>1-(602) 365-6500</div>
+                <div class="rt"><b>Phone tree</b>1 Avionics · 2 Mechanical</div><div class="rt"><b>Email</b>AeroTechSupport@…</div></div>
+              <div class="rb"><span class="pin">9</span><div class="rh">Quick Links</div>
+                <div class="rl">Parts Interchangeability Matrix</div><div class="rl">GSE SW Tools – Win 7</div><div class="rl">Straight To The Top</div></div>
+              <div class="rb"><div class="rh">Quick Links</div>
+                <div class="rl">Technical Support</div><div class="rl">Technical Publications</div><div class="rl">Support Locator</div><div class="rl">Core Returns</div>
+                <div class="rl">Warranty &amp; Claims</div><div class="rl">Online Ordering</div><div class="rl">Sales Directory</div><div class="rl">Service Center Locator</div>
+                <div class="rl">Spotlight</div><div class="rl">Contact Us</div></div>
+            </div>
+          </div>
+          <div class="box footer"><span class="pin">10</span>Portal footer · legal (not captured in the saved pages)</div>
+        </div>
+      </div>
+    </div>
+
+    <aside class="card notes">
+      <h2 class="sec" style="margin-bottom:10px">Annotations</h2>
+      <ol>
+        <li><b>Portal header</b><span>MyAerospace master page (aerotheme.js, honidlogin.css). It's drawn by script, so the saved pages don't include it.</span></li>
+        <li><b>Engine section nav</b><span>7 sibling pages loaded through <code>openEEngineLink()</code>. Two open a new window.</span></li>
+        <li><b>Page heading</b><span><code>.pageHeading</code>: Arial 24px, black.</span></li>
+        <li><b>Description</b><span><code>.pageDesc</code>: Verdana 12px, #4c4c4c, 94% width.</span></li>
+        <li><b>Banner</b><span>755×353 hero image from the portal page.</span></li>
+        <li><b>Download menu</b><span><code>#download_menu</code>: two dark group headers (Engine / APU) and 10 product rows. Hovering a row opens the <code>.download_submenu</code> flyout with section headings (h2) and links.</span></li>
+        <li><b>Instruction panel</b><span><code>.software_download_instructions</code> × 29. A link calls <code>loadXxx(file, n)</code>, which opens the matching panel (part #, SB/STC refs, numbered steps, notes) and then starts the download through <code>loadGeneric()</code>. The × runs <code>closeAll()</code>.</span></li>
+        <li><b>Contact ATS</b><span>Phone numbers (tel: links), phone-tree extensions and the support email address.</span></li>
+        <li><b>Quick Links</b><span>Two blocks: 3 tool links, then 10 portal links routed through <code>checkAuthURL()</code> (auth-aware).</span></li>
+        <li><b>Footer</b><span>Supplied by the portal.</span></li>
+      </ol>
+      <p class="hint">Template content is built in XSL (<code>software_content_template.xsl</code>). The .htm is the rendered snapshot.</p>
+    </aside>
+  </div>
+</main>
+<nav class="an" aria-label="Project artifacts"><a href="software-downloads-sitemap.html">01 · Sitemap</a><a href="software-downloads-wireframe.html" class="cur">02 · Wireframe</a><a href="software-downloads-task-flow.html">03 · Task Flow</a><a href="software-downloads-instruction-panels.html">04 · Instruction Panels</a><a href="software-downloads-versions.html">05 · Versions</a></nav>
+<script>
+(function(){try{if(window.self!==window.top||/[?&]embed\b/.test(location.search))document.body.classList.add('embed');}catch(e){document.body.classList.add('embed');}})();
+
+(function(){
+  // flyouts
+  var items=document.querySelectorAll('#menu .item');
+  items.forEach(function(it){
+    it.addEventListener('mouseenter',function(){items.forEach(function(o){o.classList.remove('hot');});it.classList.add('hot');});
+  });
+  document.getElementById('menu').addEventListener('mouseleave',function(){items.forEach(function(o){o.classList.remove('hot');});});
+
+  // instruction panel samples (content taken from the template)
+  var P={
+    deec:{t:'INSTRUCTIONS — Lear 45-1007 DEEC SW',kv:'Part #: SM4208199 · SB TFE731-76-5114 · New DEEC P/N 2118882-1007',
+      s:['Click Download Lear 45-1007 DEEC SW.','Select the directory to save SM4208199.ZIP.','Unzip the file in the selected directory.','Follow the instructions in the SB.'],n:''},
+    eei:{t:'INSTRUCTIONS — EEI Version 2.09.00 Software',kv:'Part #: SW4208480-1001 · Dated 07-Nov-07 · ECCN 9D991',
+      s:['Click Download EEI Version 2.09.00 Software.','Select the target directory.','Open the zip and run Setup.exe.','Install the latest update file afterward.'],n:'One install covers both TFE731 and HTF7000 engine families.'},
+    upd:{t:'INSTRUCTIONS — 15-April-2014 EEI Update',kv:'Applies to EEI 2.09.00',
+      s:['Download the update file.','Place it in C:\\EEI.','In EEI, choose File › EEI UPDATE.','Select EEI_UPDATE_15-April-14.ZIP.'],n:'Adds Learjet 70/75, Challenger 350, G280 and Legacy 450/500 support.'},
+    cfe:{t:'INSTRUCTIONS — CFE738 FADEC Maint. Tools 2.4',kv:'Part #: 5836145 · Jan 09 2004 · ECCN EAR99',
+      s:['Click the software link.','Save CFE738_PN_5836145.ZIP.','Open the zip in the selected directory.','Run setup.'],n:'Falcon 2000 S/N 070–231 need RS232; earlier S/Ns need RS422.'},
+    intro:{t:'INSTRUCTIONS — Document',kv:'PDF reference',s:['Click the View link.','The PDF opens or downloads.'],n:''},
+    apu:{t:'INSTRUCTIONS — APU Troubleshooting Software',kv:'ECU-specific package',
+      s:['Click the download link.','Select the directory to save to.','Unzip, then run DLd_Inst.exe or SETUP.','Follow the SE-01 PDF for installation.'],n:'Check ECU part number compatibility first.'}
+  };
+  var inst=document.getElementById('inst'),T=document.getElementById('instT'),B=document.getElementById('instB');
+  function show(k){
+    var p=P[k]; if(!p) return;
+    T.textContent=p.t;
+    var h='<p class="kv"></p><ol></ol>';
+    B.innerHTML=h;
+    B.querySelector('.kv').textContent=p.kv;
+    var ol=B.querySelector('ol');
+    p.s.forEach(function(x){var li=document.createElement('li');li.textContent=x;ol.appendChild(li);});
+    if(p.n){var d=document.createElement('div');d.className='nt';d.textContent='Note: '+p.n;B.appendChild(d);}
+    var dl=document.createElement('span');dl.className='dl';dl.textContent='⬇ Download starts';B.appendChild(dl);
+    inst.style.display='block';
+  }
+  document.querySelectorAll('.fly .ln').forEach(function(l){
+    l.addEventListener('click',function(e){e.stopPropagation();var k=l.dataset.i;if(k==='none'){inst.style.display='none';}else{show(k);}});
+  });
+  document.getElementById('instX').addEventListener('click',function(){inst.style.display='none';});
+  show('deec');
+})();
+
+</script>
+</body>
+</html>

@@ -1,0 +1,234 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Instruction Panels · Honeywell MyAerospace Software Downloads</title>
+<meta name="robots" content="noindex">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Rajdhani:wght@500;600;700&family=Inter:wght@400;500;600;700&display=swap">
+<style>
+  :root{
+    --ink:#1d1f22; --mute:#6b7076; --line:#c9ccd1; --fill:#eceef1; --fill2:#f6f7f9;
+    --paper:#fff; --accent:#d4232b; --blue:#2c5d8f; --note:#fff6c9;
+    --mono:"SFMono-Regular",Consolas,"Liberation Mono",monospace;
+    --sans:"Helvetica Neue",Arial,sans-serif;
+  }
+  *{box-sizing:border-box}
+  body{margin:0;font:14px/1.45 var(--sans);color:var(--ink);background:#e4e6ea}
+  header.doc{background:var(--ink);color:#fff;padding:22px 32px}
+  header.doc h1{margin:0;font-size:20px;letter-spacing:.02em}
+  header.doc p{margin:4px 0 0;color:#aab0b8;font-size:13px}
+  nav.tabs{display:flex;gap:4px;padding:0 32px;background:var(--ink)}
+  nav.tabs button{font:600 13px var(--sans);background:#33373d;color:#c7ccd3;border:0;padding:10px 18px;cursor:pointer;border-radius:6px 6px 0 0}
+  nav.tabs button[aria-selected="true"]{background:#e4e6ea;color:var(--ink)}
+  main{padding:28px 32px 60px;max-width:1280px;margin:0 auto}
+  section.view{display:none}
+  section.view.on{display:block}
+  .card{background:var(--paper);border-radius:10px;padding:24px;box-shadow:0 1px 3px rgba(0,0,0,.08)}
+  h2.sec{margin:0 0 4px;font-size:17px}
+  p.lede{margin:0 0 20px;color:var(--mute);max-width:820px}
+
+  /* ---------- SITEMAP ---------- */
+  .legend{display:flex;flex-wrap:wrap;gap:14px;margin:0 0 18px;font-size:12px;color:var(--mute)}
+  .legend span{display:inline-flex;align-items:center;gap:6px}
+  .chip{display:inline-block;font:600 10px var(--mono);padding:1px 5px;border-radius:3px;border:1px solid}
+  .chip.pdf{color:#9b1c1c;border-color:#e2a3a3;background:#fdf0f0}
+  .chip.zip{color:#1d4f80;border-color:#a7c0da;background:#eef4fa}
+  .chip.ext{color:#5b4a00;border-color:#d9c66d;background:#fdf8de}
+  .chip.ins{color:#2f5d33;border-color:#a9cfac;background:#eef7ef}
+
+  .root{display:inline-block;background:var(--ink);color:#fff;padding:10px 16px;border-radius:6px;font-weight:700}
+  .root small{display:block;font-weight:400;color:#aab0b8;font-size:11px}
+  .tree{list-style:none;margin:0;padding:0 0 0 26px;position:relative}
+  .tree .tree{padding-left:26px}
+  .tree li{position:relative;padding:5px 0 5px 18px}
+  .tree li::before{content:"";position:absolute;left:0;top:0;bottom:0;border-left:1px solid var(--line)}
+  .tree li:last-child::before{bottom:auto;height:19px}
+  .tree li::after{content:"";position:absolute;left:0;top:19px;width:14px;border-top:1px solid var(--line)}
+  .node{display:inline-block;border:1px solid var(--line);background:var(--fill2);padding:4px 10px;border-radius:5px}
+  .l1>.node{background:var(--accent);border-color:var(--accent);color:#fff;font-weight:700;letter-spacing:.04em;font-size:12px}
+  .l2>.node{background:#fff;border:2px solid var(--ink);font-weight:700}
+  .l3>.node{background:var(--fill);font-weight:600}
+  .leaf{display:flex;flex-wrap:wrap;gap:6px;align-items:center;padding:3px 0 3px 18px}
+  .leaf .t{color:var(--ink)}
+  .leaf .meta{font:11px var(--mono);color:var(--mute)}
+  details>summary{cursor:pointer;list-style:none}
+  details>summary::-webkit-details-marker{display:none}
+  details>summary .node::after{content:" ▾";color:inherit;opacity:.6}
+  details:not([open])>summary .node::after{content:" ▸"}
+  .cols{display:grid;grid-template-columns:1fr 1fr;gap:24px;margin-top:18px}
+  @media (max-width:900px){.cols{grid-template-columns:1fr}}
+
+  .stats{display:grid;grid-template-columns:repeat(4,1fr);gap:12px;margin:20px 0 0}
+  .stat{background:var(--fill2);border:1px solid var(--line);border-radius:8px;padding:12px}
+  .stat b{display:block;font-size:22px}
+  .stat span{font-size:12px;color:var(--mute)}
+
+  /* ---------- WIREFRAME ---------- */
+  .wf-wrap{display:grid;grid-template-columns:minmax(0,1fr) 300px;gap:24px;align-items:start}
+  @media (max-width:1000px){.wf-wrap{grid-template-columns:1fr}}
+  .browser{background:#fff;border:1px solid var(--line);border-radius:8px;overflow:hidden}
+  .browser .bar{background:var(--fill);padding:8px 12px;display:flex;gap:6px;align-items:center;border-bottom:1px solid var(--line)}
+  .browser .bar i{width:10px;height:10px;border-radius:50%;background:#c4c7cc}
+  .browser .bar .url{margin-left:10px;flex:1;background:#fff;border:1px solid var(--line);border-radius:4px;font:11px var(--mono);color:var(--mute);padding:3px 8px}
+  .page{padding:0;position:relative;font-family:Arial,sans-serif}
+  .box{border:1.5px dashed #9aa0a7;background:repeating-linear-gradient(45deg,#f3f4f6 0 8px,#eceef1 8px 16px);color:var(--mute);display:flex;align-items:center;justify-content:center;font-size:12px;text-align:center;position:relative}
+  .solid{border:1.5px solid #9aa0a7;background:#fff}
+  .pin{position:absolute;top:-10px;left:-10px;width:22px;height:22px;border-radius:50%;background:var(--accent);color:#fff;font:700 11px var(--sans);display:flex;align-items:center;justify-content:center;box-shadow:0 0 0 2px #fff;z-index:5}
+  .portal-top{height:44px;margin:0;border-left:0;border-right:0;border-top:0}
+  .portal-nav{height:34px;border-left:0;border-right:0;border-top:0;justify-content:flex-start;gap:20px;padding-left:16px}
+  .portal-nav span{width:70px;height:8px;background:#c4c7cc;border-radius:2px}
+  .body{display:grid;grid-template-columns:170px 1fr;gap:18px;padding:18px}
+  .leftnav{min-height:420px}
+  .content{position:relative}
+  .crumb{height:14px;width:240px;background:#dfe1e5;border-radius:2px;margin-bottom:14px}
+  .h-title{font:700 22px Arial;color:#000;margin:0 0 6px;position:relative;display:inline-block}
+  .desc{position:relative;margin-bottom:18px}
+  .desc div{height:8px;background:#dfe1e5;border-radius:2px;margin:6px 0}
+  .desc div:nth-child(2){width:92%}.desc div:nth-child(3){width:64%}
+  .hero{height:120px;margin-bottom:18px}
+
+  /* menu */
+  .menu{position:relative;width:240px;border:1.5px solid #9aa0a7;background:#fff}
+  .menu .grp{background:#3a3d42;color:#fff;font:700 11px Arial;letter-spacing:.06em;padding:7px 10px}
+  .menu .item{display:flex;justify-content:space-between;align-items:center;padding:7px 10px;border-top:1px solid #e3e5e8;font:12px Arial;cursor:pointer;position:relative}
+  .menu .item:hover,.menu .item.hot{background:#f1f3f6}
+  .menu .item::after{content:"";width:0;height:0;border-left:6px solid var(--accent);border-top:4px solid transparent;border-bottom:4px solid transparent}
+  .fly{position:absolute;left:238px;top:-1px;width:300px;border:1.5px solid #9aa0a7;background:#fff;display:none;z-index:3;box-shadow:4px 4px 0 rgba(0,0,0,.06)}
+  .item.hot>.fly{display:block}
+  .fly .sh{font:700 11px Arial;padding:7px 10px;background:var(--fill);border-bottom:1px solid #e3e5e8}
+  .fly .ln{font:12px Arial;color:var(--blue);padding:5px 10px 5px 22px;position:relative;cursor:pointer}
+  .fly .ln::before{content:"";position:absolute;left:10px;top:11px;width:5px;height:5px;background:var(--accent);border-radius:50%}
+  .fly .ln:hover{text-decoration:underline}
+  .fly .ln.ext::after{content:" ↗";color:var(--mute)}
+
+  /* instruction panel */
+  .inst{position:absolute;right:0;top:150px;width:300px;border:1.5px solid var(--ink);background:#fff;z-index:4;box-shadow:6px 6px 0 rgba(0,0,0,.08);font-family:Arial}
+  .inst .hd{display:flex;justify-content:space-between;align-items:center;background:var(--ink);color:#fff;padding:7px 10px;font:700 11px Arial;letter-spacing:.04em}
+  .inst .hd b{cursor:pointer;font-size:13px}
+  .inst .bd{padding:10px 12px;font-size:12px}
+  .inst .kv{font:11px var(--mono);color:var(--mute);margin:0 0 8px}
+  .inst ol{margin:0;padding-left:18px}
+  .inst li{margin:3px 0}
+  .inst .nt{background:var(--note);border:1px solid #e8d77c;padding:6px 8px;margin-top:8px;font-size:11px}
+  .inst .dl{margin-top:10px;display:inline-block;background:var(--accent);color:#fff;font:700 11px Arial;padding:6px 10px;border-radius:3px}
+  .footer{height:40px;margin:0 18px 18px}
+
+  .notes{position:sticky;top:20px}
+  .notes ol{margin:0;padding:0;list-style:none;counter-reset:n}
+  .notes li{counter-increment:n;padding:10px 0 10px 34px;border-bottom:1px solid #eceef1;position:relative;font-size:13px}
+  .notes li::before{content:counter(n);position:absolute;left:0;top:10px;width:22px;height:22px;border-radius:50%;background:var(--accent);color:#fff;font:700 11px var(--sans);display:flex;align-items:center;justify-content:center}
+  .notes b{display:block}
+  .notes span{color:var(--mute)}
+  .hint{font-size:12px;color:var(--mute);margin:10px 0 0}
+
+  .body{grid-template-columns:150px minmax(0,1fr) 170px}
+  .leftnav{display:block;padding:0;background:#fff;border-style:solid;min-height:0}
+  .leftnav .lh{background:#3a3d42;color:#fff;font:700 11px Arial;padding:7px 9px;letter-spacing:.05em}
+  .leftnav a{display:block;font:11.5px Arial;color:var(--blue);padding:6px 9px;border-top:1px solid #e3e5e8;text-decoration:none}
+  .leftnav a.cur{background:#fdecec;color:var(--accent);font-weight:700;border-left:3px solid var(--accent)}
+  .leftnav a.ext::after{content:" ↗";color:var(--mute)}
+  .rail{display:flex;flex-direction:column;gap:14px}
+  .rail .rb{border:1.5px solid #9aa0a7;background:#fff;position:relative}
+  .rail .rh{background:#3a3d42;color:#fff;font:700 11px Arial;padding:7px 9px}
+  .rail .rl{font:11px Arial;color:var(--blue);padding:4px 9px 4px 20px;position:relative}
+  .rail .rl::before{content:"";position:absolute;left:9px;top:9px;border-left:5px solid var(--accent);border-top:3px solid transparent;border-bottom:3px solid transparent}
+  .rail .rt{font:11px Arial;color:var(--ink);padding:4px 9px}
+  .rail .rt b{display:block;font-size:10px;color:var(--mute);font-weight:400}
+  .inst{position:relative;right:auto;top:auto;width:100%;margin-top:16px}
+  .fly{left:238px}
+  .ctx{display:grid;grid-template-columns:repeat(3,1fr);gap:16px;margin:0 0 22px}
+  @media (max-width:900px){.ctx{grid-template-columns:1fr}}
+  .ctx .col{border:1px solid var(--line);border-radius:8px;padding:12px;background:var(--fill2)}
+  .ctx h3{margin:0 0 8px;font-size:12px;letter-spacing:.05em;color:var(--mute)}
+  .ctx ul{margin:0;padding-left:16px;font-size:13px}
+  .ctx li{margin:2px 0}
+  .ctx li.cur{font-weight:700;color:var(--accent)}
+  table.cmp{width:100%;border-collapse:collapse;font-size:13px}
+  table.cmp th,table.cmp td{border-bottom:1px solid #e3e5e8;padding:9px 10px;text-align:left;vertical-align:top}
+  table.cmp th{background:var(--fill2);font-size:12px}
+  table.cmp td.y{color:#2f5d33;font-weight:600}
+  table.cmp td.n{color:#9b1c1c}
+  .tl{display:flex;gap:0;margin:8px 0 22px;align-items:stretch}
+  .tl .ev{flex:1;border-top:3px solid var(--line);padding:10px 12px 0 0;position:relative;font-size:12px}
+  .tl .ev::before{content:"";position:absolute;top:-8px;left:0;width:13px;height:13px;border-radius:50%;background:#fff;border:3px solid var(--accent)}
+  .tl .ev b{display:block;font-size:12px}
+  .tl .ev span{color:var(--mute)}
+  /* flow */
+  .flow{display:flex;flex-wrap:wrap;align-items:center;gap:8px;margin-top:24px}
+  .flow .st{background:var(--fill2);border:1px solid var(--line);border-radius:6px;padding:8px 12px;font-size:12px}
+  .flow .st b{display:block;font-size:11px;color:var(--accent);letter-spacing:.05em}
+  .flow .ar{color:var(--mute)}
+
+  .h-title .pin{left:auto;right:-30px;top:4px}
+  .desc>.pin{left:auto;right:-12px;top:-14px}
+  .menu>.pin,.rail .rb>.pin{left:auto;right:-11px}
+  .pid{word-break:break-all}
+
+  body{background:#e4e6ea;font-family:"Inter",var(--sans)}
+  .hd{background:#05080e;color:#e9f1fb;padding:28px 32px 24px;border-bottom:3px solid #ee3124}
+  .hd-in{max-width:1280px;margin:0 auto;display:flex;justify-content:space-between;gap:24px;align-items:flex-end;flex-wrap:wrap}
+  .hd .k{font:700 11px "Inter",sans-serif;letter-spacing:.16em;text-transform:uppercase;color:#59b8ee}
+  .hd h1{font-family:"Rajdhani",sans-serif;font-weight:700;text-transform:uppercase;font-size:clamp(26px,4vw,38px);line-height:1;margin:8px 0 8px;letter-spacing:.01em}
+  .hd p{margin:0;color:#8fa3bd;max-width:760px;font-size:14px}
+  .hd .num{font:12px var(--mono);color:#8fa3bd;white-space:nowrap}
+  .hd .num b{color:#e9f1fb;font-weight:600}
+  .an{max-width:1280px;margin:0 auto;padding:0 32px 40px;display:flex;flex-wrap:wrap;gap:8px;font-size:12px}
+  .an a{color:#2c5d8f;text-decoration:none;border:1px solid #c9ccd1;background:#fff;border-radius:999px;padding:5px 12px}
+  .an a.cur{background:#05080e;color:#fff;border-color:#05080e}
+  .an a:hover{border-color:#2c5d8f}
+  body.embed .an{display:none}
+
+  .anat{display:grid;grid-template-columns:340px 1fr;gap:28px;align-items:start}
+  @media (max-width:800px){.anat{grid-template-columns:1fr}}
+  .parts{margin:0;padding-left:20px;font-size:13px}
+  .parts li{margin:0 0 10px}.parts b{display:block}
+  .chips{display:flex;flex-wrap:wrap;gap:8px;margin:0 0 18px}
+  .chips button{font:600 12px "Inter",sans-serif;border:1px solid var(--line);background:#fff;border-radius:999px;padding:6px 12px;cursor:pointer;color:var(--ink)}
+  .chips button.on{background:#05080e;color:#fff;border-color:#05080e}
+  .fam{margin:0 0 26px}
+  .fam h3{font-family:"Rajdhani",sans-serif;text-transform:uppercase;font-size:20px;margin:0 0 12px;border-bottom:2px solid #ee3124;padding-bottom:6px;display:flex;justify-content:space-between;align-items:baseline}
+  .fam h3 span{font:12px var(--mono);color:var(--mute);text-transform:none}
+  .pgrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(280px,1fr));gap:16px;align-items:start}
+  .pc{border:1.5px solid var(--ink);background:#fff;box-shadow:5px 5px 0 rgba(0,0,0,.07);font-family:Arial,sans-serif}
+  .pc.dead{border-color:#d4232b;opacity:.9}.pc.dead .pcb{background:repeating-linear-gradient(135deg,#fff 0 10px,#fdf5f5 10px 20px)}
+  .pch{display:flex;justify-content:space-between;gap:10px;background:var(--ink);color:#fff;padding:7px 10px;font:700 11px Arial;letter-spacing:.03em}
+  .pc.dead .pch{background:#d4232b}
+  .pcb{padding:10px 12px;font-size:12px}
+  .pcb ol{margin:6px 0 0;padding-left:18px}.pcb li{margin:3px 0}
+  .pid{font:10.5px var(--mono);color:var(--mute);margin-bottom:6px}
+  .kv{list-style:none;margin:0 0 6px;padding:6px 8px;background:var(--fill2);border:1px solid var(--line);font:11px var(--mono);color:#3b4046}
+  .kv li{margin:1px 0}
+  .nt{background:var(--note);border:1px solid #e8d77c;padding:6px 8px;margin-top:8px;font-size:11px}
+  .nt ul{margin:2px 0 0;padding-left:16px}
+  .warn{margin-top:8px;font-size:11px;color:#9b1c1c;background:#fdf0f0;border:1px solid #e2a3a3;padding:6px 8px}
+
+</style>
+</head>
+<body>
+<header class="hd"><div class="hd-in">
+  <div><div class="k">Honeywell Aerospace · MyAerospace Software Downloads · 2014</div>
+  <h1>Instruction Panels</h1><p>The 29 instruction panels added in the June 2014 redesign. Each gives part numbers, service bulletin references, numbered install steps and compatibility notes before the file downloads.</p></div>
+  <div class="num">ARTIFACT <b>04</b> / 05</div>
+</div></header>
+<main>
+<div class="card"><h2 class="sec">Panel anatomy</h2><p class="lede">Every download in the redesign opens one of these panels first. They all follow the same four-part structure.</p><div class="anat">
+ <div class="pc demo"><div class="pch"><span>INSTRUCTIONS — Lear 45-1007 DEEC SW</span><b>×</b></div><div class="pcb">
+  <ul class="kv"><li>Part #: SM4208199</li><li>Honeywell Service Bulletin TFE731-76-5114</li><li>New DEEC P/N: 2118882-1007</li></ul>
+  <ol><li>Click Download Lear 45-1007 DEEC SW.</li><li>Select the directory to save SM4208199.ZIP.</li><li>Unzip the file in that directory.</li><li>Follow the instructions in the SB.</li></ol></div></div>
+ <ol class="parts">
+  <li><b>Title bar</b>"INSTRUCTIONS" plus the download name, with a × close button that runs <code>closeAll()</code>.</li>
+  <li><b>Reference block</b>Part number, service bulletin, STC, new DEEC P/N, ECCN: the identifiers a technician checks against the aircraft.</li>
+  <li><b>Numbered steps</b><code>ol.instList</code>: save, unzip, run setup, follow the SB.</li>
+  <li><b>Notes</b><code>.note</code> callouts: ECU compatibility, OS support, recommended serial adapters.</li>
+ </ol></div></div>
+<div class="card" style="margin-top:24px"><h2 class="sec">All 29 panels</h2><p class="lede">Taken from the shipped template, grouped by product family. Because of handler bugs, only <b>21 of 29</b> can ever open; the other 8 are outlined in red. Filter by family:</p><div class="chips"><button class="on" data-f="all">All · 29</button><button data-f="CFE738">CFE738 · 6</button><button data-f="HTF7000">HTF7000 · 3</button><button data-f="TFE731 Tools">TFE731 Tools · 6</button><button data-f="Aircraft DEEC">Aircraft DEEC · 7</button><button data-f="APU">APU · 7</button></div><section class="fam" data-f="CFE738"><h3>CFE738 <span>6 panels</span></h3><div class="pgrid"><article class="pc" data-f="CFE738"><div class="pch"><span>Introduction File</span><b aria-hidden="true">×</b></div><div class="pcb"><div class="pid">#CFE738Introduction</div><ol><li>Click View Introduction File.</li></ol></div></article><article class="pc" data-f="CFE738"><div class="pch"><span>Engine Support Software User&#x27;s Manual</span><b aria-hidden="true">×</b></div><div class="pcb"><div class="pid">#CFE738SupportSoftwareManual</div><ol><li>Click View Engine Support Software User&#x27;s Manual.</li></ol><div class="nt"><b>Note</b><ul><li>FADEC Downloader</li><li>Performance Trend Monitoring</li><li>FADEC Fault Isolation Assistant</li><li>Configuration Wizard for setting Com Port</li><li>Engine Support Software &quot;User&#x27;s Manual&quot;</li><li>Software is compatible with Microsoft® Windows 98®, NT®, 2000® and XP® Software Operating Systems; Com Port interface not presently compatible with USB ports</li><li>Falcon 2000 Serial Numbers 070-231</li><li>Lap tops require RS232 communications port</li><li>Falcon 2000 Serial Numbers prior to 070.</li><li>Lap tops require RS422 communications port</li><li>Quatech PCMCIA Card recommended</li></ul></div></div></article><article class="pc" data-f="CFE738"><div class="pch"><span>CFE738 FADEC Maintenance Tools 2.4 Software.</span><b aria-hidden="true">×</b></div><div class="pcb"><div class="pid">#CFE738PN5836145</div><ul class="kv"><li>Part Number: 5836145 dated January 09, 2004</li><li>ECCN: EAR99</li></ul><ol><li>Click CFE738 FADEC Maintenance Tools 2.4 Software.</li><li>Save Zip File CFE738_PN_5836145.ZIP to your selected Directory</li><li>After completing the Download, go to selected Directory and open file CFE738_PN_5836145.ZIP</li><li>Extract all files to selected directory</li><li>Using Windows Explorer, open the file named setup.exe to begin installation</li></ol></div></article><article class="pc" data-f="CFE738"><div class="pch"><span>Fault Isolation Assistant Troubleshooting Demonstration</span><b aria-hidden="true">×</b></div><div class="pcb"><div class="pid">#FaultIsolationAssistantTroubleshootingDemonstration</div><ol><li>Click View Fault Isolation Assistant Troubleshooting Demonstration.</li><li>Uses the FADEC &quot;T2 Heater Fault&quot; message</li></ol></div></article><article class="pc" data-f="CFE738"><div class="pch"><span>Fault Isolation Report Library Dated 8/31/2003</span><b aria-hidden="true">×</b></div><div class="pcb"><div class="pid">#FaultIsolationReportLibrary</div><ol><li>Click View Fault Isolation Report Library Dated 8/31/2003.</li><li>Bookmarked for quick navigation</li><li>Can also produce basic Library by selecting File, Multiple Reports within the Assistant software</li></ol></div></article><article class="pc" data-f="CFE738"><div class="pch"><span>Data Base Table Updates</span><b aria-hidden="true">×</b></div><div class="pcb"><div class="pid">#CFE738DataBaseUpdate</div><ol><li>Click &quot;[Future Location] for Fault Isolation Assistant Data Base Table Updates&quot; to determine current data base table revision number.</li></ol><div class="nt"><b>Note</b><ul><li>Fault Isolation Assistant Data Base Tables may have changes due to added variable names or new troubleshooting tips.</li></ul></div></div></article></div></section><section class="fam" data-f="HTF7000"><h3>HTF7000 <span>3 panels</span></h3><div class="pgrid"><article class="pc" data-f="HTF7000"><div class="pch"><span>HTF7000-EEI Software</span><b aria-hidden="true">×</b></div><div class="pcb"><div class="pid">#EEICOMP</div><ol><li>Download HTF7000-EEI Software.</li><li>Original release of EEI software for HTF7000 ONLY</li><li>Click Download HTF7000-EEI Software Now!</li><li>Select the Directory to Save the Software Download to.</li><li>After complete Download, go to the selected directory and click SETUP</li></ol></div></article><article class="pc dead" data-f="HTF7000"><div class="pch"><span>EEI Version 2.09.00 Software</span><b aria-hidden="true">×</b></div><div class="pcb"><div class="pid">#EEIVer20900</div><ul class="kv"><li>Part #: SW4208480-1001</li><li>Dated 07Nov07</li><li>ECCN: 9D991</li></ul><ol><li>Click Download EEI Version 2.09.00 Software.</li><li>Select the target Directory for saving the download</li><li>Once the download is complete, choose to open the file by clicking on the &#x27;Open&quot; button.</li><li>When the zip file opens, double click the &quot;Setup.exe&quot; file and choose the &quot;OK&quot; button. This will extract the files to a temporary folder and run the Setup.exe program.</li><li>After completing the Download, go to the selected directory and click the &quot;SETUP&quot; file.</li><li>After completing Setup, Download and install the latest &quot;update file&quot; below.</li></ol><div class="nt"><b>Note</b><ul><li>First release of EEI software that covers both the HTF7000 and the TFE731 engine families.</li><li>A single download and installation of 2.09.00 will cover both engine families.</li></ul></div><div class="warn">Never shown: no handler calls showEEIVer20900().</div></div></article><article class="pc dead" data-f="HTF7000"><div class="pch"><span>15-April-2014 Update File for EEI 2.09.00</span><b aria-hidden="true">×</b></div><div class="pcb"><div class="pid">#EEIUPDATE15April14</div><ol><li>Click Download the 15-April-2014 update file for EEI Version 2.09.00 Software.</li><li>Place the update file in the &quot;C:\EEI&quot; directory.</li><li>After startup of EEI, Select &quot;File&quot; and then &quot;EEI UPDATE&quot;.</li><li>Choose the &quot;EEI_UPDATE_15-April-14.ZIP&quot;. There may be several informative messages during the update process.</li><li>The message &quot;Files and tables are successfully updated in EEI&quot; indicates completion.</li></ol><div class="nt"><b>Note</b><ul><li>Most recent update file for the EEI software that covers both the TFE731 and HTF7000 engine families.</li><li>Now also includes support for G280, Embraer Legacy-450, Embraer Legacy-500, and Embraer Legacy-550.</li></ul></div><div class="warn">Never shown: this panel has the same id as the TFE731 update panel, so getElementById() always returns the TFE731 one.</div></div></article></div></section><section class="fam" data-f="TFE731 Tools"><h3>TFE731 Tools <span>6 panels</span></h3><div class="pgrid"><article class="pc" data-f="TFE731 Tools"><div class="pch"><span>Installation Instructions for ECTM Version 5.2</span><b aria-hidden="true">×</b></div><div class="pcb"><div class="pid">#ECTMV52Instructions</div><ol><li>Click Download Installation Instructions for ECTM Version 5.2.</li><li>Select the target directory for saving the download file SE-876-01-1148_R1.pdf</li><li>File SE-876-01-1148_R1.pdf (15-August-2007) provides installation instructions ECTM Version 5.2 software.</li><li>Proceed with download of the ECTM Version 5.2 software files below. Then follow the installation instructions to complete the software install.</li></ol></div></article><article class="pc" data-f="TFE731 Tools"><div class="pch"><span>ECTM Version 5.2 Software</span><b aria-hidden="true">×</b></div><div class="pcb"><div class="pid">#ECTMV52</div><ol><li>Click Download ECTM Version 5.2 Software.</li><li>Select the target Directory for saving the download</li><li>After the download is complete, go to the target directory and UNZIP the file contents</li><li>After successfully UNZIPping the downloaded file click the SETUP File and follow the installation instructions.</li><li>Updates and Changes Incorporated in Version 5.2 from Version 5.1</li><li>Added support of Windows 2000 and Windows XP Operating Systems.</li><li>Added support of USB and PCMCIA COM port adapters</li></ol><div class="nt"><b>Note</b><ul><li>Honeywell recommends the ioGear Model GUC232A USB to serial port (COM port) adapter.</li><li>Honeywell recommends the Socket Model SLO700-004 PCMCIA serial I/O PCMCIA card</li></ul></div></div></article><article class="pc" data-f="TFE731 Tools"><div class="pch"><span>Installation Instructions for EEI Version 2.09.00</span><b aria-hidden="true">×</b></div><div class="pcb"><div class="pid">#SE876011148R2</div><ol><li>Click Download Installation Instructions for EEI Version 2.09.00.</li><li>Select the target directory for saving the download file SE-876-01-1148_R2.pdf</li><li>File SE-876-01-1148_R2.pdf (23-January-2009) provides installation instructions for EEI Version 2.09.00 software.</li><li>Proceed with download of the EEI Version 2.09.00 software files below. Then follow the installation instructions to complete the software install.</li></ol></div></article><article class="pc" data-f="TFE731 Tools"><div class="pch"><span>EEI Version 2.09.00 Software</span><b aria-hidden="true">×</b></div><div class="pcb"><div class="pid">#EEIVersion20900</div><ul class="kv"><li>Part Number: SW4208480-1001</li><li>Dated: 07-Nov-07</li><li>ECCN : 9D991</li></ul><ol><li>Click Download EEI Version 2.09.00 Software.</li><li>Select the target Directory for saving the download.</li><li>Once the download is complete, choose to open the file by clicking on the &quot;Open&quot; button.</li><li>When the zip file opens, double click the &quot;Setup.exe&quot; file and choose the &quot;OK&quot; button. This will extract the files to a temporary folder and run the Setup.exe program.</li><li>After completing the Download, go to the selected directory and click the &quot;SETUP&quot; file.</li><li>After completing Setup, Download and install the latest &quot;update file&quot; below.</li></ol><div class="nt"><b>Note</b><ul><li>First release of EEI software that covers both the TFE731 and the HTF7000 engine families.</li><li>Honeywell recommends the ioGear Model GUC232A USB to serial port (COM port) adapter.</li><li>Honeywell recommends the 4 ch PCMCIA card (Quatech QSP-200/300 PCMCIA Card (RS422) with four independent serial port.</li><li>A single download and installation of 2.09.00 will cover both engine families.</li></ul></div></div></article><article class="pc" data-f="TFE731 Tools"><div class="pch"><span>15-April-2014 Update File for EEI 2.09.00</span><b aria-hidden="true">×</b></div><div class="pcb"><div class="pid">#EEIUPDATE15April14</div><ol><li>Click Download 15-April-2014 update file for EEI Version 2.09.00 Software.</li><li>Place the update file in the &quot;C:\EEI&quot; directory.</li><li>After startup of EEI, Select &quot;File&quot; and then &quot;EEI UPDATE&quot;.</li><li>6. Choose the &quot;EEI_UPDATE_15-April-14.ZIP&quot;. There may be several informative messages during the update process.</li><li>7. The message &quot;Files and tables are successfully updated in EEI&quot; indicates completion.</li></ol><div class="nt"><b>Note</b><ul><li>Most recent update file for the EEI software that covers both the TFE731 and HTF7000 engine families.</li><li>Now also includes support for IA63 Pampa II, Learjet 70/75, and Bombardier Challenger 350.</li></ul></div></div></article><article class="pc" data-f="TFE731 Tools"><div class="pch"><span>TFE731 Loader for Windows Software</span><b aria-hidden="true">×</b></div><div class="pcb"><div class="pid">#FLP</div><ol><li>Click Download TFE731 Loader for Windows Software.</li><li>Select the target Directory for saving the Software Loader files</li><li>After the download is complete, go to the selected directory and UNZIP the file contents</li><li>After successfully UNZIPping the downloaded file click the &quot;SETUP&quot; File and follow the installation instructions.</li></ol></div></article></div></section><section class="fam" data-f="Aircraft DEEC"><h3>Aircraft DEEC <span>7 panels</span></h3><div class="pgrid"><article class="pc" data-f="Aircraft DEEC"><div class="pch"><span>Lear 31, 35, 36 DEEC SW</span><b aria-hidden="true">×</b></div><div class="pcb"><div class="pid">#SM4208663</div><ul class="kv"><li>Part #: SM4208663</li><li>Honeywell Service Bulletin TFE731-76-3076</li><li>Supplemental Type Certificate (STC) ST00836CH-D</li><li>New DEEC P/N: 2119010-3004 or 2119020-4004</li></ul><ol><li>Click Download Lear 31, 35,36 DEEC SW.</li><li>Select the Directory to Save the Software download (SM4208663.ZIP) to.</li><li>After completing the Download, go to the selected directory and UNZIP the file named SM4208663.ZIP.</li><li>Follow the instructions in SB TFE731-76-3076.</li></ol><div class="warn">Never shown: loadaircraftSoft() always opens the Lear 31, 35, 36 panel.</div></div></article><article class="pc dead" data-f="Aircraft DEEC"><div class="pch"><span>Download Lear 45-1007 DEEC SW</span><b aria-hidden="true">×</b></div><div class="pcb"><div class="pid">#SM4208199</div><ul class="kv"><li>Part #: SM4208199</li><li>Honeywell Service Bulletin TFE731-76-5114</li><li>New DEEC P/N: 2118882-1007</li></ul><ol><li>Click Download Lear 45-1007 DEEC SW.</li><li>Select the Directory to Save the Software download (SM4208199.ZIP) to.</li><li>After completing the Download, go to the selected directory and UNZIP the file named SM4208199.ZIP</li><li>Follow the instructions in SB TFE731-76-511</li></ol><div class="warn">Never shown: loadaircraftSoft() always opens the Lear 31, 35, 36 panel.</div></div></article><article class="pc dead" data-f="Aircraft DEEC"><div class="pch"><span>Lear 45-1008 DEEC SW</span><b aria-hidden="true">×</b></div><div class="pcb"><div class="pid">#SM4208443</div><ul class="kv"><li>Part #: SM4208443</li><li>Honeywell Service Bulletin TFE731-76-5120</li><li>New DEEC P/N: 2118882-1008</li></ul><ol><li>Click Download Lear 45-1008 DEEC SW.</li><li>Select the Directory to Save the Software download (SM4208443.ZIP) to.</li><li>After completing the Download, go to the selected directory and UNZIP the file named SM4208443.ZIP</li><li>Follow the instructions in SB TFE731-76-5120.</li></ol><div class="warn">Never shown: loadaircraftSoft() always opens the Lear 31, 35, 36 panel.</div></div></article><article class="pc dead" data-f="Aircraft DEEC"><div class="pch"><span>Gulfstream G100 DEEC SW</span><b aria-hidden="true">×</b></div><div class="pcb"><div class="pid">#SM4208060</div><ul class="kv"><li>Part #: SM4208060</li><li>Honeywell Service Bulletin TFE731-76-5117</li><li>New DEEC P/N: 2118882-3004</li></ul><ol><li>Click Download Gulfstream G100 DEEC SW.</li><li>Select the Directory to Save the Software download (SM4208060.ZIP) to.</li><li>After completing the Download, go to the selected directory and UNZIP the file named SM4208060.ZIP</li><li>Follow the instructions in SB TFE731-76-5117.</li></ol><div class="warn">Never shown: loadaircraftSoft() always opens the Lear 31, 35, 36 panel.</div></div></article><article class="pc dead" data-f="Aircraft DEEC"><div class="pch"><span>Falcon 900 EX (F900EX, F900DX - 2009) DEEC SW</span><b aria-hidden="true">×</b></div><div class="pcb"><div class="pid">#SM4208530</div><ul class="kv"><li>Part #: SM4208530</li><li>Honeywell Service Bulletin TFE731-76-5121</li><li>Dassault Aviation Service Bulletin F900EX-235</li><li>New DEEC P/N: 2118882-2009</li></ul><ol><li>Click Download Falcon 900 EX (F900EX, F900DX - 2009) DEEC SW.</li><li>Select the Directory to Save the Software download (SM4208530.ZIP) to.</li><li>After completing the Download, go to the selected directory and UNZIP the file named SM4208530.ZIP</li><li>Follow the instructions in SB TFE731-76-5121.</li></ol><div class="warn">Never shown: loadaircraftSoft() always opens the Lear 31, 35, 36 panel.</div></div></article><article class="pc dead" data-f="Aircraft DEEC"><div class="pch"><span>Falcon 50EX (F50EX-4006) DEEC SW</span><b aria-hidden="true">×</b></div><div class="pcb"><div class="pid">#SM4208198</div><ul class="kv"><li>Part #: SM4208198</li><li>Honeywell Service Bulletin TFE731-76-5115</li><li>Dassault Aviation Service Bulletin F50-376</li><li>New DEEC P/N: 2118882-4006</li></ul><ol><li>Click Download Falcon 50EX (F50EX-4006) DEEC SW.</li><li>Select the Directory to Save the Software download (SM4208198.ZIP) to.</li><li>After completing the Download, go to the selected directory and UNZIP the file named SM4208198.ZIP</li><li>Follow the instructions in SB TFE731-76-511</li></ol><div class="warn">Never shown: loadaircraftSoft() always opens the Lear 31, 35, 36 panel.</div></div></article><article class="pc dead" data-f="Aircraft DEEC"><div class="pch"><span>Falcon 10(F10), Falcon 50(F50) DEEC SW</span><b aria-hidden="true">×</b></div><div class="pcb"><div class="pid">#SM4208120</div><ul class="kv"><li>Part #: SM4208120</li><li>Honeywell Service Bulletin TFE731-76-3069</li><li>Supplemental Type Certificate (STC) ST01005CH-D (Falcon 10)</li><li>Supplemental Type Certificate (STC) ST01007CH-D (Falcon 50)</li><li>New DEEC P/N: 2119020-1001</li></ul><ol><li>Click Download Falcon 10(F10), Falcon 50(F50) DEEC SW.</li><li>Select the Directory to Save the Software download (SM4208120.ZIP) to.</li><li>After completing the Download, go to the selected directory and UNZIP the file named SM4208120.ZIP</li><li>Follow the instructions in SB TFE731-76-3069.</li></ol><div class="warn">Never shown: loadaircraftSoft() always opens the Lear 31, 35, 36 panel.</div></div></article></div></section><section class="fam" data-f="APU"><h3>APU <span>7 panels</span></h3><div class="pgrid"><article class="pc" data-f="APU"><div class="pch"><span>36-150[CL] Challenger Troubleshooting SW</span><b aria-hidden="true">×</b></div><div class="pcb"><div class="pid">#Challenger</div><ol><li>Select the directory to save the software download zip to.</li><li>After complete download, UNZIP the &quot;Challenger36_150[CL]&quot; to your local drive.</li><li>Go to the directory where you have UNZIPped the software download files and click on &quot;DLd_Inst.exe&quot;.</li><li>Select the drive where you want to install the software and click on OK.</li><li>To run the Field Service Monitor, double click on the shortcut icon &quot;Field Service Monitor for ECU P/N 2119584&quot; on your desktop.</li></ol></div></article><article class="pc" data-f="APU"><div class="pch"><span>36-150[G] Gulfstream 300/400/IV Troubleshooting SW</span><b aria-hidden="true">×</b></div><div class="pcb"><div class="pid">#GulfStream300</div><ol><li>Select the directory to save the software download zip to.</li><li>After complete download, UNZIP the &quot;36-150[G]&quot; to your local drive.</li><li>Go to the directory where you have UNZIPped the software download files and click on &quot;DLd_Inst.exe&quot;.</li><li>Select the drive where you want to install the software and click on OK.</li><li>To run the Field Service Monitor, double click on the shortcut icon &quot;Field Service Monitor for ECU P/N 2119584&quot; on your desktop.</li></ol></div></article><article class="pc" data-f="APU"><div class="pch"><span>Download RE100[XL] Field Service Monitor (FSM) software files for ECU 2119552-3 and 2119552-4</span><b aria-hidden="true">×</b></div><div class="pcb"><div class="pid">#CessnaFSM</div><ol><li>Click Download RE100[XL] Field Service Monitor (FSM) software files for ECU 2119552-3 and 2119552-4.</li><li>After download is complete, double click the file you just downloaded and select UNZIP.</li><li>Follow the instructions provided in the document titled SE-01-1224R0.pdf for directions on installing the FSM software.</li></ol><div class="nt"><b>Note</b><ul><li>This FSM software version is compatible with ECU 2119552-3 and ECU 2119552-4 only. Update hours is a feature introduced in the -4 ECU. This feature does not function in the -3 and prior ECU&#x27;s.</li></ul></div></div></article><article class="pc" data-f="APU"><div class="pch"><span>Download RE100[XL] APU Troubleshooting Software</span><b aria-hidden="true">×</b></div><div class="pcb"><div class="pid">#CessnaFSMCES07</div><ol><li>Click Download RE100[XL] APU Troubleshooting Software.</li><li>Select the Directory to Save the Software download to.</li><li>After complete Download, go to the selected directory and click SETUP</li></ol></div></article><article class="pc" data-f="APU"><div class="pch"><span>Download RE100[XL] APU Troubleshooting Software For Download RE100 [XL] APU Troubleshooting SW files - For 21195522-3 - Version CES08</span><b aria-hidden="true">×</b></div><div class="pcb"><div class="pid">#CessnaFSMCES08</div><ol><li>Click Download RE100[XL] APU Troubleshooting Software For Download RE100 [XL] APU Troubleshooting SW files - For 21195522-3 - Version CES08</li><li>Select the Directory where you want to Save the download.</li><li>After download is complete, double-click the file you just downloaded and select UNZIP.</li><li>After complete Download, go to the \RE100\CESSNA directory and read the ReadMe file for directions on installing the FSM.</li></ol><div class="nt"><b>Note</b><ul><li>The Version 8 Software is compatible with the -3ECU only.</li></ul></div></div></article><article class="pc" data-f="APU"><div class="pch"><span>RE100 APU Troubleshooting SW files version 5.0</span><b aria-hidden="true">×</b></div><div class="pcb"><div class="pid">#FSMLJ05</div><ol><li>Click Download RE100 APU Troubleshooting SW files version 5.0</li><li>Select the Directory where you want to Save the download.</li><li>After Download is complete, double click the file you just downloaded and select UNZIP.</li><li>Follow the instructions provided in the document titled SE-01-1180RO.pdf for directions on installing the FSM.</li></ol><div class="nt"><b>Note</b><ul><li>FSM Software Version 5.0 is compatible with Windows 98, 2000 and XP.</li></ul></div></div></article><article class="pc" data-f="APU"><div class="pch"><span>Download RE100[CS] Field Service Monitor (FMS) software files for ECU 2119552-3 and 2119552-4</span><b aria-hidden="true">×</b></div><div class="pcb"><div class="pid">#FSMDistribution</div><ol><li>Click Download RE100[CS] Field Service Monitor (FMS) software files for ECU 2119552-3 and 2119552-4</li><li>After download is complete, double click the file you just downloaded and select UNZIP.</li><li>Follow the instructions provided in the document titled SE-01-1223R1.pdf for directions on installing the FSM software.</li></ol><div class="nt"><b>Note</b><ul><li>The software version is compatible with ECU 2119552-3 and ECU 2119552 -- Update Hours is a feature introduced in the 2119552</li></ul></div></div></article></div></section></div>
+</main>
+<nav class="an" aria-label="Project artifacts"><a href="software-downloads-sitemap.html">01 · Sitemap</a><a href="software-downloads-wireframe.html">02 · Wireframe</a><a href="software-downloads-task-flow.html">03 · Task Flow</a><a href="software-downloads-instruction-panels.html" class="cur">04 · Instruction Panels</a><a href="software-downloads-versions.html">05 · Versions</a></nav>
+<script>
+(function(){try{if(window.self!==window.top||/[?&]embed\b/.test(location.search))document.body.classList.add('embed');}catch(e){document.body.classList.add('embed');}})();
+var bs=document.querySelectorAll('.chips button');bs.forEach(function(b){b.addEventListener('click',function(){bs.forEach(function(x){x.classList.toggle('on',x===b);});var f=b.getAttribute('data-f');document.querySelectorAll('.fam').forEach(function(s){s.style.display=(f==='all'||s.getAttribute('data-f')===f)?'':'none';});});});
+</script>
+</body>
+</html>

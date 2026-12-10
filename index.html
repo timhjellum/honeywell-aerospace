@@ -761,6 +761,23 @@ gtag('config', 'G-0PNFFVC9SB');
         }
     </style>
 
+<style id="artifacts-css">
+    .art-grid{grid-template-columns:1fr}
+    @media (min-width:640px){.art-grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
+    @media (min-width:900px){.art-grid{grid-template-columns:repeat(3,minmax(0,1fr))}}
+    @media (min-width:1200px){.art-grid{grid-template-columns:repeat(5,minmax(0,1fr))}}
+    .art-grid .gal-thumb img{object-position:top center}
+    .gal-lightbox-frame iframe{position:absolute;inset:0;width:100%;height:100%;border:0;background:#e4e6ea}
+    .gal-lightbox.is-doc .gal-lightbox-dialog{max-width:min(1320px,96vw)}
+    .gal-lightbox.is-doc .gal-lightbox-frame{aspect-ratio:auto;height:min(78vh,920px)}
+    .gal-lightbox.is-doc .gal-lightbox-nav{top:12px;transform:none}
+    .gal-lightbox.is-doc .gal-lightbox-prev{left:auto;right:104px}
+    .gal-lightbox.is-doc .gal-lightbox-next{right:58px}
+    .gal-lightbox-side{display:flex;align-items:center;gap:16px}
+    .gal-lightbox-open{font-family:"Inter",sans-serif;font-size:12px;font-weight:600;color:var(--accent);text-decoration:none;white-space:nowrap}
+    .gal-lightbox-open:hover{text-decoration:underline}
+    @media (max-width:639px){.gal-lightbox.is-doc .gal-lightbox-frame{height:70vh}}
+</style>
 </head>
 
 <body>
@@ -869,6 +886,7 @@ gtag('config', 'G-0PNFFVC9SB');
                 <button type="button" class="gal-lightbox-nav gal-lightbox-next" id="galLightboxNext" aria-label="Next screen">&rarr;</button>
                 <div class="gal-lightbox-frame">
                     <img id="galLightboxImg" src="" alt="" />
+                    <iframe id="galLightboxFrame" title="" hidden></iframe>
                     <span class="gal-lightbox-placeholder" id="galLightboxPlaceholder">Screen preview coming soon</span>
                 </div>
                 <div class="gal-lightbox-meta">
@@ -876,8 +894,57 @@ gtag('config', 'G-0PNFFVC9SB');
                         <span class="gal-cap-title" id="galLightboxTitle"></span><br>
                         <span class="gal-cap-desc" id="galLightboxDesc"></span>
                     </div>
-                    <span class="gal-lightbox-counter" id="galLightboxCounter"></span>
+                    <span class="gal-lightbox-side"><a class="gal-lightbox-open" id="galLightboxOpen" href="#" target="_blank" rel="noopener" hidden>Open full page &#8599;</a>
+                    <span class="gal-lightbox-counter" id="galLightboxCounter"></span></span>
                 </div>
+            </div>
+        </div>
+
+        <div class="gal-section art-section">
+            <span class="kicker">Project Artifacts</span>
+            <h2 class="display">MyAerospace Software Downloads</h2>
+            <p class="gal-sub">UX documentation for the 2014 redesign of Honeywell's engine and APU software download center. Click an artifact to explore it.</p>
+            <div class="gal-grid art-grid" id="artGrid">
+                <button type="button" class="gal-item" data-index="0" data-src="artifacts/software-downloads-sitemap.html">
+                    <span class="gal-thumb"><img src="images/artifacts/software-downloads-sitemap.webp" alt="Content Sitemap: MyAerospace Software Downloads" width="800" height="600" loading="lazy" decoding="async"></span>
+                    <span class="gal-cap">
+                        <span class="gal-cap-title">Content Sitemap</span>
+                        <span class="gal-cap-desc">Full hierarchy: portal pages, 2 categories, 8 product families, 39 downloads.</span>
+                    </span>
+                </button>
+
+                <button type="button" class="gal-item" data-index="1" data-src="artifacts/software-downloads-wireframe.html">
+                    <span class="gal-thumb"><img src="images/artifacts/software-downloads-wireframe.webp" alt="Page Wireframe: MyAerospace Software Downloads" width="800" height="600" loading="lazy" decoding="async"></span>
+                    <span class="gal-cap">
+                        <span class="gal-cap-title">Page Wireframe</span>
+                        <span class="gal-cap-desc">Interactive three-column portal layout with flyout menu and instruction panel.</span>
+                    </span>
+                </button>
+
+                <button type="button" class="gal-item" data-index="2" data-src="artifacts/software-downloads-task-flow.html">
+                    <span class="gal-thumb"><img src="images/artifacts/software-downloads-task-flow.webp" alt="Download Task Flow: MyAerospace Software Downloads" width="800" height="600" loading="lazy" decoding="async"></span>
+                    <span class="gal-cap">
+                        <span class="gal-cap-title">Download Task Flow</span>
+                        <span class="gal-cap-desc">Swimlane, handler map and interaction states from click to install.</span>
+                    </span>
+                </button>
+
+                <button type="button" class="gal-item" data-index="3" data-src="artifacts/software-downloads-instruction-panels.html">
+                    <span class="gal-thumb"><img src="images/artifacts/software-downloads-instruction-panels.webp" alt="Instruction Panels: MyAerospace Software Downloads" width="800" height="600" loading="lazy" decoding="async"></span>
+                    <span class="gal-cap">
+                        <span class="gal-cap-title">Instruction Panels</span>
+                        <span class="gal-cap-desc">All 29 panels: part numbers, SB refs, install steps and notes.</span>
+                    </span>
+                </button>
+
+                <button type="button" class="gal-item" data-index="4" data-src="artifacts/software-downloads-versions.html">
+                    <span class="gal-thumb"><img src="images/artifacts/software-downloads-versions.webp" alt="Version Comparison: MyAerospace Software Downloads" width="800" height="600" loading="lazy" decoding="async"></span>
+                    <span class="gal-cap">
+                        <span class="gal-cap-title">Version Comparison</span>
+                        <span class="gal-cap-desc">May vs. June 2014 snapshots, plus issues found in the shipped build.</span>
+                    </span>
+                </button>
+
             </div>
         </div>
 
@@ -903,10 +970,15 @@ gtag('config', 'G-0PNFFVC9SB');
 
     <script>
         (function () {
-            var items = Array.prototype.slice.call(document.querySelectorAll('#galGrid .gal-item'));
-            if (!items.length) return;
+            var groups = ['#galGrid', '#artGrid'].map(function (sel) {
+                return Array.prototype.slice.call(document.querySelectorAll(sel + ' .gal-item'));
+            }).filter(function (g) {return g.length;});
+            if (!groups.length) return;
+            var items = groups[0];
             var lightbox = document.getElementById('galLightbox');
             var imgEl = document.getElementById('galLightboxImg');
+            var frameEl = document.getElementById('galLightboxFrame');
+            var openEl = document.getElementById('galLightboxOpen');
             var placeholderEl = document.getElementById('galLightboxPlaceholder');
             var titleEl = document.getElementById('galLightboxTitle');
             var descEl = document.getElementById('galLightboxDesc');
@@ -921,16 +993,31 @@ gtag('config', 'G-0PNFFVC9SB');
                 var el = items[current];
                 var title = el.querySelector('.gal-cap-title').textContent;
                 var desc = el.querySelector('.gal-cap-desc').textContent;
+                var doc = el.getAttribute('data-src');
                 var srcImg = el.querySelector('img');
-                if (srcImg) {
-                    imgEl.src = srcImg.currentSrc || srcImg.src;
-                    imgEl.alt = srcImg.alt || title;
-                    imgEl.style.display = 'block';
+                lightbox.classList.toggle('is-doc', !!doc);
+                if (doc) {
+                    if (frameEl.getAttribute('src') !== doc) frameEl.setAttribute('src', doc);
+                    frameEl.title = title;
+                    frameEl.hidden = false;
+                    openEl.href = doc;
+                    openEl.hidden = false;
+                    imgEl.style.display = 'none';
                     placeholderEl.style.display = 'none';
                 } else {
-                    imgEl.removeAttribute('src');
-                    imgEl.style.display = 'none';
-                    placeholderEl.style.display = 'flex';
+                    frameEl.hidden = true;
+                    frameEl.removeAttribute('src');
+                    openEl.hidden = true;
+                    if (srcImg) {
+                        imgEl.src = srcImg.currentSrc || srcImg.src;
+                        imgEl.alt = srcImg.alt || title;
+                        imgEl.style.display = 'block';
+                        placeholderEl.style.display = 'none';
+                    } else {
+                        imgEl.removeAttribute('src');
+                        imgEl.style.display = 'none';
+                        placeholderEl.style.display = 'flex';
+                    }
                 }
                 titleEl.textContent = title;
                 descEl.textContent = desc;
@@ -938,7 +1025,8 @@ gtag('config', 'G-0PNFFVC9SB');
                 prevBtn.disabled = current === 0;
                 nextBtn.disabled = current === items.length - 1;
             }
-            function open(index) {
+            function open(group, index) {
+                items = group;
                 current = index;
                 lastFocused = document.activeElement;
                 render();
@@ -953,6 +1041,8 @@ gtag('config', 'G-0PNFFVC9SB');
                 lightbox.setAttribute('aria-hidden', 'true');
                 document.body.style.overflow = '';
                 document.removeEventListener('keydown', onKeydown);
+                frameEl.hidden = true;
+                frameEl.removeAttribute('src');
                 if (lastFocused) lastFocused.focus();
             }
             function go(delta) {
@@ -967,8 +1057,10 @@ gtag('config', 'G-0PNFFVC9SB');
                 if (e.key === 'ArrowLeft') go(-1);
             }
 
-            items.forEach(function (el, i) {
-                el.addEventListener('click', function () {open(i);});
+            groups.forEach(function (group) {
+                group.forEach(function (el, i) {
+                    el.addEventListener('click', function () {open(group, i);});
+                });
             });
             closeBtn.addEventListener('click', close);
             prevBtn.addEventListener('click', function () {go(-1);});
